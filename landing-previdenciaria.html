@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benefício Negado pelo INSS? | LP Advogados Previdenciários</title>
+  <meta name="description" content="Benefício negado, cortado ou atrasado pelo INSS? Nossos advogados previdenciários lutam por você sem custo antecipado. Análise gratuita." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6,700;1,6,800;1,6,900;0,6,400;0,6,500&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════
+       DESIGN TOKENS — VERDE + TERRACOTA
+    ═══════════════════════════════════ */
+    :root {
+      --green:      #1B3828;
+      --green-dk:   #122619;
+      --green-md:   #1F4030;
+      --green-lt:   #254B39;
+      --green-xl:   #2D5944;
+      --terra:      #C4622D;
+      --terra-lt:   #D4774A;
+      --terra-dk:   #A04E22;
+      --terra-pale: rgba(196,98,45,.12);
+      --terra-pale2:rgba(196,98,45,.06);
+      --white:      #FFFFFF;
+      --cream:      #F5EDE2;
+      --text2:      #B8CFC0;
+      --text3:      #6B8E76;
+      --border:     rgba(196,98,45,.18);
+      --border-h:   rgba(196,98,45,.4);
+      --r:          14px;
+      --r-sm:       8px;
+      --shadow:     0 28px 72px rgba(0,0,0,.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--green);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: .45; mix-blend-mode: overlay;
+    }
+
+    /* ─── SCROLL PROGRESS ─── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--terra-dk), var(--terra-lt));
+      transition: width .1s linear;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 6%;
+      transition: all .4s ease;
+    }
+    nav.scrolled {
+      background: rgba(18,38,25,.96);
+      backdrop-filter: blur(20px);
+      padding: 14px 6%;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 1.35rem; font-weight: 800;
+      font-style: italic;
+      color: var(--terra);
+      letter-spacing: .02em;
+    }
+    .nav-logo span { color: var(--white); font-style: normal; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-phone { font-size: .8rem; color: var(--text2); display: flex; align-items: center; gap: 6px; }
+    .nav-phone strong { color: var(--white); }
+    .nav-cta {
+      background: var(--terra); color: var(--white);
+      padding: 10px 24px; border-radius: 50px;
+      font-size: .83rem; font-weight: 700; letter-spacing: .03em;
+      cursor: pointer; border: none; transition: all .3s;
+    }
+    .nav-cta:hover {
+      background: var(--terra-lt); transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(196,98,45,.35);
+    }
+
+    /* ═══════════════════════════════════
+       HERO
+    ═══════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      position: relative; overflow: hidden;
+      display: flex; align-items: stretch;
+    }
+
+    /* Background texture lines */
+    .hero-bg-lines {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(196,98,45,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,98,45,.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 90% 80% at 30% 50%, black 10%, transparent 100%);
+    }
+
+    /* Decorative circles — mirrors image top-right */
+    .deco-circles {
+      position: absolute; top: -80px; right: -80px; z-index: 1;
+      pointer-events: none;
+    }
+    .deco-circle {
+      position: absolute; border-radius: 50%;
+      background: var(--terra);
+    }
+    .deco-circle-1 {
+      width: 340px; height: 340px;
+      top: 0; right: 0;
+      opacity: .85;
+      animation: circle-breathe 8s ease-in-out infinite;
+    }
+    .deco-circle-2 {
+      width: 220px; height: 220px;
+      top: 260px; right: 40px;
+      background: var(--terra-dk);
+      opacity: .6;
+      animation: circle-breathe 11s ease-in-out infinite reverse;
+    }
+    .deco-circle-3 {
+      width: 120px; height: 120px;
+      top: 460px; right: 200px;
+      background: var(--terra-lt);
+      opacity: .3;
+    }
+    @keyframes circle-breathe {
+      0%,100% { transform: scale(1) translate(0,0); }
+      50% { transform: scale(1.04) translate(-10px,8px); }
+    }
+
+    /* Bottom left decorative glow */
+    .hero-glow-bl {
+      position: absolute; bottom: -150px; left: -100px; z-index: 0;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,98,45,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* HERO INNER LAYOUT */
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.15fr 1fr;
+      width: 100%; align-items: center;
+      padding: 140px 6% 80px;
+      gap: 40px;
+      max-width: 1400px; margin: 0 auto;
+    }
+
+    /* LEFT — COPY */
+    .hero-lead {
+      font-family: 'Lora', serif;
+      font-style: italic; font-size: 1.25rem;
+      color: var(--text2); margin-bottom: 18px; line-height: 1.5;
+      opacity: 0; animation: fade-up .6s .2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bodoni Moda', serif;
+      font-style: italic; font-weight: 900;
+      font-size: clamp(2rem, 4.2vw, 3.6rem);
+      line-height: 1.05; letter-spacing: -.01em;
+      text-transform: uppercase; margin-bottom: 0;
+    }
+    .hero-title .hl { color: var(--terra); }
+
+    /* ── LINE REVEAL ANIMATION ── */
+    .title-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: .08em; /* prevent descender clip */
+    }
+    .title-line-inner {
+      display: block;
+      transform: translateY(110%);
+      opacity: 0;
+      animation: line-rise .75s cubic-bezier(.22,.68,0,1.2) forwards;
+    }
+    .title-line:nth-child(1) .title-line-inner { animation-delay: .3s; }
+    .title-line:nth-child(2) .title-line-inner { animation-delay: .52s; }
+    .title-line:nth-child(3) .title-line-inner { animation-delay: .74s; }
+    @keyframes line-rise {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Terracota highlight box — like in the image */
+    .hero-highlight-box {
+      background: var(--terra);
+      border-radius: 16px;
+      padding: 20px 26px;
+      margin: 28px 0 0;
+      max-width: 460px;
+      opacity: 0; animation: fade-up .7s .55s forwards;
+    }
+    .hero-highlight-box p {
+      font-size: 1rem; line-height: 1.65; color: var(--white); margin: 0;
+    }
+    .hero-highlight-box strong { font-weight: 700; }
+
+    /* Guarantee pill */
+    .hero-guarantee {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50px; padding: 8px 18px;
+      font-size: .8rem; color: var(--cream);
+      margin-top: 20px;
+      opacity: 0; animation: fade-up .6s .7s forwards;
+    }
+    .hero-guarantee svg { color: var(--terra-lt); flex-shrink: 0; }
+
+    /* Trust chips */
+    .hero-trust {
+      display: flex; gap: 18px; flex-wrap: wrap;
+      margin-top: 18px;
+      opacity: 0; animation: fade-up .6s .85s forwards;
+    }
+    .trust-chip { display: flex; align-items: center; gap: 7px; font-size: .79rem; color: var(--text2); }
+    .trust-chip .ck {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(196,98,45,.2); border: 1px solid var(--terra);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--terra-lt); font-size: .6rem; flex-shrink: 0;
+    }
+
+    /* RIGHT — FORM + photo placeholder */
+    .hero-right {
+      display: flex; flex-direction: column; align-items: flex-start;
+      position: relative;
+    }
+
+    /* Photo frame */
+    .photo-frame {
+      width: 100%; max-width: 380px;
+      border-radius: 200px 200px 0 0;
+      overflow: hidden;
+      position: relative; margin-bottom: 24px;
+      box-shadow: 0 32px 80px rgba(0,0,0,.5);
+      opacity: 0; animation: fade-up .8s .45s forwards;
+      background: var(--green-lt);
+      flex-shrink: 0;
+    }
+
+    /* The actual lawyer photo */
+    .photo-frame img.lawyer-photo {
+      width: 100%; height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+      /* Color treatment: harmonise warm photo with dark-green palette */
+      filter: brightness(0.88) contrast(1.06) saturate(0.82);
+      transition: filter .4s ease;
+    }
+    .photo-frame:hover img.lawyer-photo {
+      filter: brightness(0.93) contrast(1.04) saturate(0.9);
+    }
+
+    /* Bottom fade — blends photo into page background */
+    .photo-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom,
+          transparent 45%,
+          rgba(27,56,40,.55) 72%,
+          var(--green) 100%),
+        linear-gradient(to right,
+          rgba(27,56,40,.25) 0%,
+          transparent 20%,
+          transparent 80%,
+          rgba(27,56,40,.25) 100%);
+      z-index: 2; pointer-events: none;
+    }
+
+    /* Subtle green tint overlay — ties photo to site palette */
+    .photo-frame::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: rgba(27,56,40,.12);
+      mix-blend-mode: multiply;
+    }
+
+    /* OAB number */
+    .oab-number {
+      position: absolute; bottom: 20px; left: 0; right: 0;
+      text-align: center; z-index: 5;
+      font-size: .72rem; font-weight: 600;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════
+       FORM CARD
+    ═══════════════════════════════════ */
+    .form-card {
+      background: rgba(18,38,25,.92);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px 32px;
+      backdrop-filter: blur(24px);
+      box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+      width: 100%; max-width: 420px;
+      opacity: 0; animation: fade-up .8s .5s forwards;
+    }
+    .form-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--terra), transparent);
+    }
+    .form-card-tag {
+      font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--terra); margin-bottom: 8px;
+    }
+    .form-card-title {
+      font-family: 'Lora', serif;
+      font-size: 1.45rem; font-weight: 600;
+      line-height: 1.25; margin-bottom: 6px;
+    }
+    .form-card-sub { font-size: .85rem; color: var(--text2); margin-bottom: 24px; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: block; font-size: .72rem; font-weight: 700;
+      color: var(--text3); letter-spacing: .06em;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--r-sm); padding: 12px 15px;
+      color: var(--white); font-size: .95rem;
+      font-family: 'Outfit', sans-serif; outline: none;
+      transition: all .25s;
+    }
+    .form-group input:focus {
+      border-color: var(--terra);
+      background: rgba(196,98,45,.04);
+      box-shadow: 0 0 0 3px rgba(196,98,45,.12);
+    }
+    .form-group input::placeholder { color: var(--text3); }
+    .form-group input.error { border-color: #F87171; }
+
+    .btn-submit {
+      width: 100%; background: var(--terra); color: var(--white);
+      padding: 15px 24px; border-radius: 50px;
+      font-size: .97rem; font-weight: 700; letter-spacing: .02em;
+      border: none; cursor: pointer; transition: all .3s; margin-top: 4px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 8px 32px rgba(196,98,45,.3);
+    }
+    .btn-submit:hover {
+      background: var(--terra-lt); transform: translateY(-2px);
+      box-shadow: 0 14px 44px rgba(196,98,45,.45);
+    }
+    .btn-submit svg { transition: transform .3s; }
+    .btn-submit:hover svg { transform: translateX(4px); }
+
+    .form-note { text-align: center; font-size: .73rem; color: var(--text3); margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+
+    .form-social {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 0 0; border-top: 1px solid var(--border); margin-top: 18px;
+    }
+    .avatar-stack { display: flex; }
+    .avatar-stack span {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--green-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .58rem; font-weight: 700; color: var(--white);
+      margin-right: -7px;
+    }
+    .av1 { background: linear-gradient(135deg, var(--terra), var(--terra-dk)); }
+    .av2 { background: linear-gradient(135deg, #4A7C59, #2D5244); }
+    .av3 { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+    .form-social-text { font-size: .76rem; color: var(--text2); line-height: 1.4; }
+    .form-social-text strong { color: var(--white); }
+
+    /* ═══════════════════════════════════
+       SHARED SECTION STYLES
+    ═══════════════════════════════════ */
+    section { position: relative; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { margin-bottom: 52px; }
+    .section-tag {
+      display: block; font-size: .68rem; font-weight: 700;
+      color: var(--terra-lt); letter-spacing: .14em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Bodoni Moda', serif;
+      font-style: italic; font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05; text-transform: uppercase;
+    }
+    .section-title em { color: var(--terra); font-style: italic; }
+    .section-sub {
+      font-size: .97rem; color: var(--text2);
+      max-width: 520px; line-height: 1.75; margin-top: 14px;
+    }
+    .divider {
+      height: 1px; margin: 0 6%;
+      background: linear-gradient(90deg, transparent, rgba(196,98,45,.2), transparent);
+    }
+
+    /* ═══════════════════════════════════
+       STATS
+    ═══════════════════════════════════ */
+    #stats { padding: 60px 6%; }
+    .stats-wrap {
+      display: flex; flex-wrap: wrap;
+      background: var(--green-md); border: 1px solid var(--border);
+      border-radius: var(--r); overflow: hidden;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .stat-item {
+      flex: 1; min-width: 180px; padding: 36px 28px; text-align: center;
+      border-right: 1px solid var(--border); transition: background .3s;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: var(--green-lt); }
+    .stat-num {
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 900;
+      font-size: 3rem; color: var(--terra-lt); line-height: 1; margin-bottom: 4px;
+    }
+    .stat-label { font-size: .78rem; color: var(--text2); line-height: 1.45; }
+
+    /* ═══════════════════════════════════
+       PAIN SECTION
+    ═══════════════════════════════════ */
+    #pain { padding: 100px 6%; background: var(--green-dk); }
+    .pain-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+    }
+    .pain-list { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+    .pain-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 18px 20px;
+      background: rgba(196,98,45,.06);
+      border: 1px solid rgba(196,98,45,.12);
+      border-left: 3px solid var(--terra);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      font-size: .9rem; color: var(--text2);
+    }
+    .pain-x { color: var(--terra); font-weight: 700; font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .pain-item strong { color: var(--white); display: block; font-size: .93rem; margin-bottom: 3px; }
+
+    .pain-cta-box {
+      background: var(--terra);
+      border-radius: 20px; padding: 44px 40px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .pain-cta-box::before {
+      content: ''; position: absolute;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      top: -100px; right: -80px;
+    }
+    .pain-cta-box .big-stat {
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 900;
+      font-size: 5.5rem; color: var(--white); line-height: 1;
+      display: block; margin-bottom: 8px;
+    }
+    .pain-cta-box p {
+      color: rgba(255,255,255,.85); font-size: .97rem;
+      line-height: 1.7; margin-bottom: 28px;
+    }
+    .pain-cta-box p strong { color: var(--white); }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--white); color: var(--terra-dk);
+      padding: 14px 32px; border-radius: 50px;
+      font-size: .95rem; font-weight: 700;
+      border: none; cursor: pointer; transition: all .3s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+
+    /* ═══════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════ */
+    #services { padding: 100px 6%; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card {
+      background: var(--green-md); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 30px; transition: all .3s;
+      position: relative; overflow: hidden; cursor: default;
+    }
+    .service-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--terra), var(--terra-lt));
+      transform: scaleX(0); transform-origin: left; transition: transform .4s;
+    }
+    .service-card:hover {
+      border-color: var(--border-h); background: var(--green-lt);
+      transform: translateY(-5px); box-shadow: 0 24px 56px rgba(0,0,0,.35);
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .svc-num {
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 900;
+      font-size: 3rem; color: rgba(196,98,45,.2); line-height: 1;
+      margin-bottom: 8px; display: block;
+    }
+    .svc-title {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem; font-weight: 600; margin-bottom: 10px;
+    }
+    .svc-desc { font-size: .86rem; color: var(--text2); line-height: 1.65; }
+    .svc-tag {
+      display: inline-block; margin-top: 16px;
+      font-size: .72rem; font-weight: 700;
+      color: var(--terra-lt); letter-spacing: .04em;
+    }
+
+    /* ═══════════════════════════════════
+       PROCESS
+    ═══════════════════════════════════ */
+    #process { padding: 100px 6%; background: var(--green-dk); }
+    .process-header { text-align: center; max-width: 560px; margin: 0 auto 60px; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; }
+    .process-grid::before {
+      content: ''; position: absolute;
+      top: 48px; left: calc(16.67% + 10px); right: calc(16.67% + 10px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--terra), rgba(196,98,45,.1), var(--terra));
+      opacity: .3;
+    }
+    .process-step { text-align: center; }
+    .step-num {
+      width: 96px; height: 96px; border-radius: 50%;
+      border: 2px solid var(--terra);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 900;
+      font-size: 2.2rem; color: var(--terra-lt);
+      position: relative; z-index: 1;
+      background: var(--green-dk);
+      transition: all .3s;
+    }
+    .process-step:hover .step-num {
+      background: rgba(196,98,45,.1);
+      box-shadow: 0 0 0 10px rgba(196,98,45,.06);
+    }
+    .step-title {
+      font-family: 'Lora', serif;
+      font-size: 1.2rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .step-desc { font-size: .87rem; color: var(--text2); line-height: 1.7; }
+    .step-tag {
+      display: inline-block; margin-top: 12px;
+      font-size: .72rem; font-weight: 700; color: var(--terra-lt);
+      background: rgba(196,98,45,.1); padding: 4px 12px; border-radius: 50px;
+    }
+
+    /* ═══════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════ */
+    #testimonials { padding: 100px 6%; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .testi-card {
+      background: var(--green-md); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 30px; transition: border-color .3s;
+    }
+    .testi-card:hover { border-color: var(--border-h); }
+    .testi-stars { color: var(--terra-lt); letter-spacing: 2px; font-size: .9rem; margin-bottom: 16px; }
+    .testi-text {
+      font-family: 'Lora', serif;
+      font-size: .92rem; color: var(--text2); line-height: 1.72;
+      margin-bottom: 24px; font-style: italic; position: relative; padding-left: 22px;
+    }
+    .testi-text::before {
+      content: '"'; position: absolute; left: 0; top: -4px;
+      font-family: 'Bodoni Moda', serif; font-style: italic;
+      font-size: 2.8rem; color: var(--terra); line-height: 1;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .author-av {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700; color: var(--white);
+    }
+    .author-name { font-size: .88rem; font-weight: 600; }
+    .author-loc { font-size: .74rem; color: var(--text3); margin-top: 2px; }
+    .author-win {
+      margin-left: auto; font-size: .68rem; font-weight: 700;
+      color: var(--terra-lt);
+      background: rgba(196,98,45,.1); border: 1px solid rgba(196,98,45,.2);
+      padding: 4px 10px; border-radius: 50px; white-space: nowrap;
+    }
+    .testi-amount { display: block; font-size: .75rem; color: var(--terra-lt); margin-top: 3px; }
+
+    /* ═══════════════════════════════════
+       FAQ
+    ═══════════════════════════════════ */
+    #faq { padding: 100px 6%; background: var(--green-dk); }
+    .faq-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+    .faq-list { max-width: 640px; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; cursor: pointer; font-size: .96rem; font-weight: 500;
+      transition: color .25s; gap: 16px;
+    }
+    .faq-q:hover { color: var(--terra-lt); }
+    .faq-icon {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--green-lt); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; color: var(--terra-lt); transition: all .3s;
+    }
+    .faq-item.open .faq-icon { background: var(--terra); color: var(--white); transform: rotate(45deg); border-color: var(--terra); }
+    .faq-a { font-size: .9rem; color: var(--text2); line-height: 1.75; padding-bottom: 20px; display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* CTA BUTTON in FAQ */
+    .btn-terra {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--terra); color: var(--white);
+      padding: 14px 32px; border-radius: 50px;
+      font-size: .93rem; font-weight: 700;
+      border: none; cursor: pointer; transition: all .3s;
+      box-shadow: 0 8px 28px rgba(196,98,45,.25); margin-top: 28px;
+    }
+    .btn-terra:hover { background: var(--terra-lt); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(196,98,45,.38); }
+
+    /* ═══════════════════════════════════
+       CTA FINAL
+    ═══════════════════════════════════ */
+    #cta {
+      padding: 120px 6%; text-align: center;
+      background: var(--terra); position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: ''; position: absolute;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: rgba(255,255,255,.05);
+      top: -300px; right: -200px;
+    }
+    #cta::after {
+      content: ''; position: absolute;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: rgba(0,0,0,.08);
+      bottom: -200px; left: -100px;
+    }
+    .cta-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+    .cta-title {
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 900;
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      line-height: .98; text-transform: uppercase;
+      margin-bottom: 20px; color: var(--white);
+    }
+    .cta-sub { font-size: 1rem; color: rgba(255,255,255,.8); line-height: 1.75; margin-bottom: 40px; }
+    .btn-large-white {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--white); color: var(--terra-dk);
+      padding: 18px 44px; border-radius: 50px;
+      font-size: 1.05rem; font-weight: 700;
+      border: none; cursor: pointer; transition: all .3s;
+      box-shadow: 0 12px 48px rgba(0,0,0,.2);
+    }
+    .btn-large-white:hover { transform: translateY(-3px); box-shadow: 0 20px 64px rgba(0,0,0,.3); }
+    .cta-note { font-size: .76rem; color: rgba(255,255,255,.5); margin-top: 16px; }
+
+    /* ═══════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════ */
+    footer {
+      background: var(--green-dk); border-top: 1px solid var(--border);
+      padding: 48px 6%; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .footer-logo {
+      font-family: 'Bodoni Moda', serif; font-style: italic;
+      font-size: 1.3rem; font-weight: 800; color: var(--terra);
+    }
+    .footer-right { font-size: .78rem; color: var(--text3); }
+    .footer-disclaimer {
+      width: 100%; font-size: .7rem; color: var(--text3);
+      line-height: 1.65; padding-top: 20px; border-top: 1px solid var(--border);
+    }
+
+    /* ─── FLOATING WA ─── */
+    #wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 8000;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 32px rgba(37,211,102,.45);
+      transition: all .3s; cursor: pointer;
+      animation: pop-bounce .6s 2s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    #wa-float:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,.6); }
+    #wa-float svg { width: 28px; height: 28px; fill: white; }
+
+    /* ═══════════════════════════════════
+       MODAL — TYPEFORM STYLE
+    ═══════════════════════════════════ */
+    #modal-overlay {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(10,22,15,.97); backdrop-filter: blur(32px);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; pointer-events: none; transition: opacity .4s;
+    }
+    #modal-overlay.active { opacity: 1; pointer-events: all; }
+    #modal-card {
+      background: var(--green-md); border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px 44px; width: 100%; max-width: 560px;
+      box-shadow: 0 48px 120px rgba(0,0,0,.8);
+      position: relative; overflow: hidden;
+      transform: scale(.94) translateY(22px);
+      transition: transform .45s cubic-bezier(.34,1.4,.64,1);
+    }
+    #modal-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--terra), transparent);
+    }
+    #modal-overlay.active #modal-card { transform: scale(1) translateY(0); }
+
+    .modal-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .78rem; color: var(--text3); cursor: pointer; transition: all .2s;
+    }
+    .modal-close:hover { color: var(--white); background: rgba(255,255,255,.08); }
+
+    /* Progress dots */
+    .modal-dots {
+      display: flex; gap: 6px; margin-bottom: 30px;
+    }
+    .m-dot {
+      height: 3px; border-radius: 3px; transition: all .4s;
+      background: var(--green-lt);
+    }
+    .m-dot.done { background: rgba(196,98,45,.35); flex: 1; }
+    .m-dot.active { background: var(--terra); flex: 2; }
+    .m-dot.pending { flex: 1; }
+
+    .modal-step { display: none; }
+    .modal-step.active { display: block; animation: step-slide .35s cubic-bezier(.34,1.1,.64,1) forwards; }
+    @keyframes step-slide {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .modal-eyebrow {
+      font-size: .68rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--terra-lt); margin-bottom: 8px;
+    }
+    .modal-title {
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 800;
+      font-size: 1.8rem; margin-bottom: 6px; line-height: 1.15; text-transform: uppercase;
+    }
+    .modal-sub { font-size: .87rem; color: var(--text2); line-height: 1.65; margin-bottom: 28px; }
+    .modal-question { font-size: .93rem; font-weight: 600; color: var(--white); margin-bottom: 14px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-btn {
+      background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px; padding: 13px 18px;
+      text-align: left; color: var(--white); font-size: .91rem;
+      font-family: 'Outfit', sans-serif; cursor: pointer;
+      transition: all .22s; display: flex; align-items: center; gap: 12px;
+    }
+    .opt-letter {
+      width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px;
+      background: var(--green-lt); border: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 700; color: var(--text2); transition: all .22s;
+    }
+    .option-btn:hover { border-color: var(--terra); background: rgba(196,98,45,.06); color: var(--terra-lt); }
+    .option-btn:hover .opt-letter { background: var(--terra); color: var(--white); border-color: var(--terra); }
+    .option-btn.selected { border-color: var(--terra); background: rgba(196,98,45,.08); color: var(--terra-lt); }
+    .option-btn.selected .opt-letter { background: var(--terra); color: var(--white); border-color: var(--terra); }
+
+    /* Success */
+    .success-wrap { text-align: center; padding: 12px 0; }
+    .success-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(196,98,45,.12); border: 2px solid var(--terra);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; color: var(--terra-lt);
+      margin: 0 auto 24px;
+      animation: pop-in .5s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    .success-title {
+      font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 900;
+      font-size: 2rem; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .success-sub { font-size: .92rem; color: var(--text2); line-height: 1.75; margin-bottom: 32px; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: white;
+      padding: 16px 34px; border-radius: 50px;
+      font-size: .97rem; font-weight: 700; text-decoration: none;
+      transition: all .3s; box-shadow: 0 8px 28px rgba(37,211,102,.3);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(37,211,102,.45); }
+
+    /* ═══════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════ */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pop-in {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pop-bounce {
+      from { opacity: 0; transform: scale(0) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; }
+
+    /* ═══════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 130px 6% 72px; gap: 52px; }
+      .hero-right { flex-direction: row; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+      .photo-frame { max-width: 260px; flex-shrink: 0; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-grid::before { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+      .pain-inner { grid-template-columns: 1fr; gap: 48px; }
+      .stats-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:nth-child(odd) { border-right: 1px solid var(--border); }
+      .stat-item:nth-last-child(-n+2) { border-bottom: none; }
+      .deco-circles { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero-inner { padding: 110px 5% 64px; }
+      #stats, #services, #process, #testimonials, #faq, #cta, #pain { padding: 68px 5%; }
+      .services-grid { grid-template-columns: 1fr; }
+      #modal-card { padding: 32px 22px; }
+      .modal-title { font-size: 1.4rem; }
+      .hero-right { flex-direction: column; }
+      .photo-frame { max-width: 100%; }
+      .nav-phone { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">LP<span> Advogados</span></div>
+  <div class="nav-right">
+    <div class="nav-phone">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82 19.79 19.79 0 01.01 1.19 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/></svg>
+      <strong>(00) 0000-0000</strong>
+    </div>
+    <button class="nav-cta" onclick="scrollToForm()">Análise Gratuita</button>
+  </div>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+
+  <!-- Decorative circles (top-right, like the image) -->
+  <div class="deco-circles">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="deco-circle deco-circle-2"></div>
+    <div class="deco-circle deco-circle-3"></div>
+  </div>
+
+  <div class="hero-glow-bl"></div>
+
+  <div class="hero-inner">
+
+    <!-- LEFT: COPY -->
+    <div class="hero-copy">
+      <p class="hero-lead">Seu benefício é o coração<br>da sua segurança financeira.</p>
+
+      <h1 class="hero-title">
+        <span class="title-line"><span class="title-line-inner">MAS VOCÊ JÁ</span></span>
+        <span class="title-line"><span class="title-line-inner hl">LUTOU</span></span>
+        <span class="title-line"><span class="title-line-inner">POR ELE?</span></span>
+      </h1>
+
+      <div class="hero-highlight-box">
+        <p>Recorrer ao INSS não é burocracia. <strong>É o seu direito — e nós sabemos como garantir.</strong> Nossos advogados previdenciários reverteram mais de 2.800 negativas.</p>
+      </div>
+
+      <div class="hero-guarantee">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Honorários apenas se você ganhar — zero risco financeiro
+      </div>
+
+      <div class="hero-trust">
+        <div class="trust-chip"><span class="ck">✓</span> Análise 100% gratuita</div>
+        <div class="trust-chip"><span class="ck">✓</span> Atendimento em todo o Brasil</div>
+        <div class="trust-chip"><span class="ck">✓</span> Sem custo antecipado</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PHOTO + FORM -->
+    <div class="hero-right" id="form-anchor">
+
+      <!-- Photo frame -->
+      <div class="photo-frame">
+        <img
+          class="lawyer-photo"
+          src="ft-luiz.jpg"
+          alt="Advogada especialista em direito previdenciário"
+          loading="eager"
+        />
+        <!-- OAB number -->
+        <div class="oab-number">OAB/SP 423.187</div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-card">
+        <div class="form-card-tag">Análise gratuita do seu caso</div>
+        <div class="form-card-title">Fale com um especialista agora</div>
+        <div class="form-card-sub">Resposta em até 2 horas</div>
+
+        <form id="lead-form" novalidate>
+          <div class="form-group">
+            <label for="field-name">Seu nome</label>
+            <input type="text" id="field-name" placeholder="Nome completo" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="field-phone">WhatsApp (com DDD)</label>
+            <input type="tel" id="field-phone" placeholder="(00) 00000-0000" required autocomplete="tel" />
+          </div>
+          <button type="submit" class="btn-submit">
+            Quero Minha Análise Gratuita
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="form-note">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            Seus dados são confidenciais e protegidos
+          </p>
+        </form>
+
+        <div class="form-social">
+          <div class="avatar-stack">
+            <span class="av1">MR</span>
+            <span class="av2">JS</span>
+            <span class="av3">AT</span>
+          </div>
+          <div class="form-social-text">
+            <strong>+2.800 brasileiros</strong> já recuperaram<br>seu benefício com nossa ajuda
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /hero-right -->
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════ STATS ══════════════════ -->
+<section id="stats">
+  <div class="stats-wrap">
+    <div class="stat-item">
+      <div class="stat-num" data-count="2800">0</div>
+      <div class="stat-label">Casos<br>resolvidos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">97%</div>
+      <div class="stat-label">Taxa de<br>sucesso</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Anos de<br>experiência</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">R$4M+</div>
+      <div class="stat-label">Recuperados<br>para clientes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ PAIN ══════════════════ -->
+<section id="pain">
+  <div class="pain-inner">
+    <div class="reveal">
+      <span class="section-tag">Reconhece alguma dessas situações?</span>
+      <h2 class="section-title">O INSS NEGOU — MAS <em>NÃO É O FIM</em></h2>
+      <ul class="pain-list">
+        <li class="pain-item">
+          <span class="pain-x">✕</span>
+          <div><strong>Benefício negado sem explicação clara</strong>O INSS usa termos técnicos para confundir. Na maioria dos casos, há base legal para reverter.</div>
+        </li>
+        <li class="pain-item">
+          <span class="pain-x">✕</span>
+          <div><strong>Perícia médica desfavorável</strong>Um perito da fila não é a última palavra. Contestamos laudos equivocados na Justiça Federal.</div>
+        </li>
+        <li class="pain-item">
+          <span class="pain-x">✕</span>
+          <div><strong>Benefício cortado de repente</strong>Cancelamentos abruptos muitas vezes são ilegais. Você pode ter direito à reintegração e aos retroativos.</div>
+        </li>
+        <li class="pain-item">
+          <span class="pain-x">✕</span>
+          <div><strong>Sem dinheiro para contratar advogado</strong>Com a gente, você não paga nada antecipado. Nossos honorários só entram se você ganhar.</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pain-cta-box reveal d1">
+      <span class="big-stat">78%</span>
+      <p>dos recursos previdenciários que chegam ao Judiciário são <strong>favoráveis ao trabalhador</strong>. A maioria das pessoas desiste antes de tentar — e perde o que é seu.</p>
+      <button class="btn-white" onclick="scrollToForm()">
+        Analisar Meu Caso Gratuitamente
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ SERVICES ══════════════════ -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Áreas de atuação</span>
+      <h2 class="section-title">SEU PROBLEMA TEM <em>SOLUÇÃO</em> JURÍDICA</h2>
+      <p class="section-sub">Atuamos em toda a área previdenciária. Se o INSS negou, cortou, atrasou ou calculou errado — somos o caminho.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="svc-num">01</span>
+        <div class="svc-title">Aposentadoria Negada</div>
+        <p class="svc-desc">Por idade, tempo de contribuição, especial ou rural. Analisamos seu histórico e lutamos pela aprovação que você merece.</p>
+        <div class="svc-tag">Aposentadoria negada, atrasada ou indeferida →</div>
+      </div>
+      <div class="service-card reveal d1">
+        <span class="svc-num">02</span>
+        <div class="svc-title">BPC / LOAS Negado</div>
+        <p class="svc-desc">Benefício para idosos e pessoas com deficiência. Revertemos a maioria dos indeferimentos com a documentação certa.</p>
+        <div class="svc-tag">BPC negado, LOAS negado, benefício assistencial →</div>
+      </div>
+      <div class="service-card reveal d2">
+        <span class="svc-num">03</span>
+        <div class="svc-title">Auxílio por Incapacidade</div>
+        <p class="svc-desc">Perícia negou seu afastamento? Contestamos laudos equivocados e garantimos sua renda durante a recuperação.</p>
+        <div class="svc-tag">Auxílio doença, incapacidade temporária ou permanente →</div>
+      </div>
+      <div class="service-card reveal">
+        <span class="svc-num">04</span>
+        <div class="svc-title">Pensão por Morte</div>
+        <p class="svc-desc">Dependentes de segurado falecido têm direito à pensão. Garantimos que a família receba o que é seu por lei.</p>
+        <div class="svc-tag">Pensão negada, dependente não reconhecido →</div>
+      </div>
+      <div class="service-card reveal d1">
+        <span class="svc-num">05</span>
+        <div class="svc-title">Revisão de Benefício</div>
+        <p class="svc-desc">Seu benefício foi calculado errado? Buscamos a revisão e os valores retroativos que você deixou de receber.</p>
+        <div class="svc-tag">Revisão da vida toda, recálculo, correção →</div>
+      </div>
+      <div class="service-card reveal d2">
+        <span class="svc-num">06</span>
+        <div class="svc-title">Recurso Judicial</div>
+        <p class="svc-desc">Quando o INSS nega administrativamente, levamos sua causa ao Juizado Especial Federal com estratégia comprovada.</p>
+        <div class="svc-tag">Ação judicial, JEF, recurso contra o INSS →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ PROCESS ══════════════════ -->
+<section id="process">
+  <div class="section-inner">
+    <div class="process-header reveal">
+      <span class="section-tag">Como funciona</span>
+      <h2 class="section-title">SIMPLES, TRANSPARENTE <em>E SEM RISCO</em></h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Análise Gratuita</div>
+        <p class="step-desc">Você preenche o formulário e um advogado especialista analisa seu caso sem custo e sem compromisso.</p>
+        <span class="step-tag">✓ Sem compromisso</span>
+      </div>
+      <div class="process-step reveal d1">
+        <div class="step-num">02</div>
+        <div class="step-title">Estratégia Jurídica</div>
+        <p class="step-desc">Montamos a melhor estratégia: recurso administrativo, contestação de perícia ou ação judicial no JEF.</p>
+        <span class="step-tag">✓ Especialistas no seu tipo de caso</span>
+      </div>
+      <div class="process-step reveal d2">
+        <div class="step-num">03</div>
+        <div class="step-title">Você Recebe o Que é Seu</div>
+        <p class="step-desc">Lutamos até a aprovação. Só recebemos honorários depois que você ganhar. Seu êxito é a nossa remuneração.</p>
+        <span class="step-tag">✓ Honorários apenas no êxito</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TESTIMONIALS ══════════════════ -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Histórias reais</span>
+      <h2 class="section-title">VIDAS QUE <em>TRANSFORMAMOS</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Meu BPC havia sido negado duas vezes. Em 4 meses a situação foi revertida. Hoje recebo meu benefício todo mês e ainda recebi os retroativos.</p>
+        <div class="testi-author">
+          <div class="author-av av1">MR</div>
+          <div>
+            <div class="author-name">Maria R., 68 anos</div>
+            <div class="author-loc">Recife, PE</div>
+            <span class="testi-amount">Retroativo: R$ 9.200</span>
+          </div>
+          <div class="author-win">BPC Aprovado ✓</div>
+        </div>
+      </div>
+      <div class="testi-card reveal d1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">O INSS negou minha aposentadoria por invalidez dizendo que eu tinha condições de trabalhar. Recorri com eles e ganhei em 6 meses.</p>
+        <div class="testi-author">
+          <div class="author-av" style="background:linear-gradient(135deg,#6B8E76,#2D5244)">JS</div>
+          <div>
+            <div class="author-name">João S., 55 anos</div>
+            <div class="author-loc">Fortaleza, CE</div>
+            <span class="testi-amount">Retroativo: R$ 23.500</span>
+          </div>
+          <div class="author-win">Aposentadoria ✓</div>
+        </div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Pedi revisão da minha aposentadoria e descobrimos que eu estava recebendo R$ 380 a menos por mês há 3 anos. Recebi tudo retroativo.</p>
+        <div class="testi-author">
+          <div class="author-av" style="background:linear-gradient(135deg,#C4622D,#A04E22)">AT</div>
+          <div>
+            <div class="author-name">Ana T., 72 anos</div>
+            <div class="author-loc">Salvador, BA</div>
+            <span class="testi-amount">Retroativo: R$ 13.680</span>
+          </div>
+          <div class="author-win">Revisão ✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FAQ ══════════════════ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="faq-layout">
+      <div class="reveal">
+        <span class="section-tag">Dúvidas frequentes</span>
+        <h2 class="section-title">ANTES DE DESISTIR, <em>LEIA ISSO</em></h2>
+        <p class="section-sub" style="margin-top:14px;">Respondemos as principais dúvidas. Não encontrou a resposta? Fale diretamente — é gratuito.</p>
+        <button class="btn-terra" onclick="scrollToForm()">
+          Falar com Advogado Grátis
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="faq-list reveal d1">
+        <div class="faq-item">
+          <div class="faq-q">A análise é realmente de graça?<div class="faq-icon">+</div></div>
+          <div class="faq-a">Sim, 100% gratuita e sem compromisso. Os honorários só são cobrados se ganharmos — e tudo é combinado com total transparência antes de começar.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Já tentei antes e fui negado. Vale tentar de novo?<div class="faq-icon">+</div></div>
+          <div class="faq-a">Com certeza. A negativa anterior não impede uma nova tentativa. Na maioria dos casos o problema foi documentação inadequada ou falta de estratégia jurídica específica. Nossa análise identifica o que precisa mudar.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Quanto tempo demora o processo?<div class="faq-icon">+</div></div>
+          <div class="faq-a">Recursos administrativos costumam ser resolvidos em 2 a 6 meses. Ações judiciais tendem a levar de 6 meses a 2 anos. Trabalhamos com prioridade para acelerar cada etapa.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Posso ser atendido sem sair de casa?<div class="faq-icon">+</div></div>
+          <div class="faq-a">Sim. Atendemos clientes de todo o Brasil de forma 100% remota — WhatsApp, e-mail e videochamada. Todo o processo é digital.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">E se eu perder? Pago alguma coisa?<div class="faq-icon">+</div></div>
+          <div class="faq-a">Não. Trabalhamos exclusivamente no modelo de honorários condicionados ao êxito. Se não ganharmos, você não paga nada.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CTA FINAL ══════════════════ -->
+<section id="cta">
+  <div class="cta-inner reveal">
+    <span class="section-tag" style="color:rgba(255,255,255,.6); display:block; margin-bottom:12px; text-align:center;">Não perca mais tempo</span>
+    <h2 class="cta-title">CADA MÊS DE ESPERA<br>É DINHEIRO QUE<br>NÃO VOLTA</h2>
+    <p class="cta-sub">Quem teve o benefício negado e não recorreu perdeu não só o mensal — perdeu todos os retroativos. Fale agora, sem custo.</p>
+    <button class="btn-large-white" onclick="scrollToForm()">
+      Quero Minha Análise Gratuita
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="cta-note">🔒 Gratuito, confidencial e sem compromisso</p>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-logo">LP Advogados</div>
+  <div class="footer-right">© 2025 LP Advogados. Todos os direitos reservados.</div>
+  <div class="footer-disclaimer">
+    Este site tem finalidade meramente informativa e não constitui consultoria jurídica. A contratação de serviços advocatícios está sujeita à análise prévia do caso concreto pelo profissional responsável. Os honorários são condicionados ao êxito da causa, conforme regulamentação da OAB. Resultados apresentados referem-se a casos específicos e não garantem o mesmo resultado em situações distintas.
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a id="wa-float" href="https://wa.me/5500000000000?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20uma%20análise%20gratuita." target="_blank" title="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ══════════════════ MODAL TYPEFORM ══════════════════ -->
+<div id="modal-overlay">
+  <div id="modal-card">
+    <button class="modal-close" id="modal-close-btn">✕</button>
+
+    <div class="modal-dots">
+      <div class="m-dot active" id="md0"></div>
+      <div class="m-dot pending" id="md1"></div>
+      <div class="m-dot pending" id="md2"></div>
+    </div>
+
+    <!-- STEP 0 -->
+    <div class="modal-step active" id="ms0">
+      <div class="modal-eyebrow">Passo 1 de 3</div>
+      <div class="modal-title" id="modal-greeting">OLÁ! 👋</div>
+      <p class="modal-sub">Para direcionar o melhor especialista, responda rapidinho — menos de 30 segundos.</p>
+      <div class="modal-question">Qual é a sua situação atual com o INSS?</div>
+      <div class="options-list">
+        <button class="option-btn" data-step="0" data-next="1" data-val="negado"><span class="opt-letter">A</span>Meu benefício foi negado</button>
+        <button class="option-btn" data-step="0" data-next="1" data-val="cortado"><span class="opt-letter">B</span>O INSS cortou ou cancelou meu benefício</button>
+        <button class="option-btn" data-step="0" data-next="1" data-val="revisao"><span class="opt-letter">C</span>Quero revisar ou aumentar meu benefício</button>
+        <button class="option-btn" data-step="0" data-next="1" data-val="entrada"><span class="opt-letter">D</span>Ainda não dei entrada no benefício</button>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="modal-step" id="ms1">
+      <div class="modal-eyebrow">Passo 2 de 3</div>
+      <div class="modal-title">ENTENDIDO! ✅</div>
+      <p class="modal-sub">Isso nos ajuda a conectar você com o advogado certo.</p>
+      <div class="modal-question">Qual é o tipo de benefício do seu caso?</div>
+      <div class="options-list">
+        <button class="option-btn" data-step="1" data-next="2" data-val="apos"><span class="opt-letter">A</span>Aposentadoria (por idade, tempo, invalidez, especial)</button>
+        <button class="option-btn" data-step="1" data-next="2" data-val="bpc"><span class="opt-letter">B</span>BPC / LOAS (benefício assistencial)</button>
+        <button class="option-btn" data-step="1" data-next="2" data-val="auxilio"><span class="opt-letter">C</span>Auxílio por Incapacidade / Auxílio Doença</button>
+        <button class="option-btn" data-step="1" data-next="2" data-val="pensao"><span class="opt-letter">D</span>Pensão por Morte / Outro</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="modal-step" id="ms2">
+      <div class="modal-eyebrow">Passo 3 de 3 — Última!</div>
+      <div class="modal-title">QUASE LÁ 🎯</div>
+      <p class="modal-sub">Essa informação é importante para entendermos a urgência do seu caso.</p>
+      <div class="modal-question">Há quanto tempo você está com esse problema?</div>
+      <div class="options-list">
+        <button class="option-btn" data-step="2" data-next="success" data-val="m6"><span class="opt-letter">A</span>Menos de 6 meses</button>
+        <button class="option-btn" data-step="2" data-next="success" data-val="6a12"><span class="opt-letter">B</span>Entre 6 meses e 1 ano</button>
+        <button class="option-btn" data-step="2" data-next="success" data-val="1a2"><span class="opt-letter">C</span>De 1 a 2 anos</button>
+        <button class="option-btn" data-step="2" data-next="success" data-val="p2"><span class="opt-letter">D</span>Mais de 2 anos</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="modal-step" id="ms-success">
+      <div class="success-wrap">
+        <div class="success-icon">✓</div>
+        <div class="success-title" id="success-title">PRONTO! 🎉</div>
+        <p class="success-sub">Suas informações foram recebidas com sucesso. Um advogado especialista vai entrar em contato pelo seu WhatsApp para a análise gratuita do seu caso.</p>
+        <a href="https://wa.me/5500000000000?text=Olá!%20Acabei%20de%20preencher%20o%20formulário%20no%20site%20e%20gostaria%20de%20conversar%20sobre%20meu%20caso." class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar pelo WhatsApp Agora
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ SCRIPTS ══════════════════ -->
+<script>
+  /* ── SCROLL PROGRESS + NAV ── */
+  const progBar = document.getElementById('progress-bar');
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    progBar.style.width = (window.scrollY / (document.body.scrollHeight - innerHeight) * 100) + '%';
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── SCROLL REVEAL ── */
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 })
+    .observe && document.querySelectorAll('.reveal').forEach(el =>
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 }).observe(el)
+    );
+
+  /* ── COUNT UP ── */
+  const countEl = document.querySelector('[data-count]');
+  if (countEl) {
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      let n = 0; const t = +countEl.dataset.count; const step = t / 70;
+      const iv = setInterval(() => { n = Math.min(n + step, t); countEl.textContent = Math.floor(n).toLocaleString('pt-BR') + '+'; if (n >= t) clearInterval(iv); }, 22);
+    }, { threshold: .5 }).observe(countEl);
+  }
+
+  /* ── PHONE MASK ── */
+  document.getElementById('field-phone').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').substring(0, 11);
+    if (v.length > 2) v = '(' + v.slice(0,2) + ') ' + v.slice(2);
+    if (v.length > 10) v = v.slice(0,10) + '-' + v.slice(10);
+    this.value = v;
+  });
+
+  /* ── SCROLL TO FORM ── */
+  function scrollToForm() {
+    document.getElementById('form-anchor').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => document.getElementById('field-name').focus(), 700);
+  }
+
+  /* ── FAQ ── */
+  document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  }));
+
+  /* ── MODAL ── */
+  const overlay = document.getElementById('modal-overlay');
+  let leadName = '';
+
+  function openModal(name) {
+    leadName = name.split(' ')[0] || 'você';
+    document.getElementById('modal-greeting').textContent = `OLÁ, ${leadName.toUpperCase()}! 👋`;
+    document.getElementById('success-title').textContent = `PRONTO, ${leadName.toUpperCase()}! 🎉`;
+    setStep('0');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() { overlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+
+  function setStep(step) {
+    document.querySelectorAll('.modal-step').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(step === 'success' ? 'ms-success' : 'ms' + step);
+    if (el) el.classList.add('active');
+
+    const n = step === 'success' ? 3 : parseInt(step);
+    ['md0','md1','md2'].forEach((id, i) => {
+      const d = document.getElementById(id);
+      d.className = 'm-dot ' + (i < n ? 'done' : i === n && n < 3 ? 'active' : 'pending');
+    });
+  }
+
+  document.querySelectorAll('.option-btn').forEach(btn => btn.addEventListener('click', function () {
+    this.classList.add('selected');
+    const l = this.querySelector('.opt-letter');
+    if (l) l.textContent = '✓';
+    setTimeout(() => setStep(this.dataset.next), 300);
+  }));
+
+  /* ── FORM SUBMIT ── */
+  document.getElementById('lead-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const nameEl = document.getElementById('field-name');
+    const phoneEl = document.getElementById('field-phone');
+    nameEl.classList.remove('error'); phoneEl.classList.remove('error');
+    if (!nameEl.value.trim() || nameEl.value.trim().length < 3) { nameEl.classList.add('error'); nameEl.focus(); return; }
+    if (phoneEl.value.replace(/\D/g,'').length < 10) { phoneEl.classList.add('error'); phoneEl.focus(); return; }
+    openModal(nameEl.value.trim());
+  });
+</script>
+</body>
+</html>
